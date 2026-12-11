@@ -1,0 +1,72 @@
+# 1 seeder (one-shot) + 2 Orleans silos + 1 User Profile API + 4 consumer applications.
+# SQLite on a shared *local* volume is for the POC only; use a networked RDBMS in production.
+x-silo: &silo
+  build: { context: ., args: { PROJECT: src/Banking.UserProfiles.SiloHost, DLL: Banking.UserProfiles.SiloHost.dll } }
+  volumes: [ "pgdata:/data" ]
+  depends_on: { seeder: { condition: service_completed_successfully } }
+  environment: &silo-env
+    ConnectionStrings__UserProfiles: "Data Source=/data/userprofiles.db;Default Timeout=15"
+    Orleans__SiloPort: "11111"
+    Orleans__GatewayPort: "30000"
+    Orleans__PrimarySilo: "silo1:11111"
+    Orleans__AdvertisedHost: ""        # auto-detect container IP
+    Orleans__ListenOnAny: "true"
+    Admin__Url: "http://0.0.0.0:8081"
+    Admin__Key: "dev-admin-key"
+
+x-consumer: &consumer
+  build: { context: ., args: { PROJECT: src/Banking.UserProfiles.Consumer, DLL: Banking.UserProfiles.Consumer.dll } }
+  depends_on: { api: { condition: service_started } }
+
+services:
+  seeder:
+    build: { context: ., args: { PROJECT: src/Banking.UserProfiles.Seeder, DLL: Banking.UserProfiles.Seeder.dll } }
+    volumes: [ "pgdata:/data" ]
+    environment:
+      ConnectionStrings__UserProfiles: "Data Source=/data/userprofiles.db;Default Timeout=15"
+    command: []
+
+  silo1:
+    <<: *silo
+    hostname: silo1
+    environment: { <<: *silo-env, Silo__Name: silo1 }
+    ports: [ "8081:8081" ]
+
+  silo2:
+    <<: *silo
+    hostname: silo2
+    depends_on: { seeder: { condition: service_completed_successfully }, silo1: { condition: service_started } }
+    environment: { <<: *silo-env, Silo__Name: silo2 }
+    ports: [ "8082:8081" ]
+
+  api:
+    build: { context: ., args: { PROJECT: src/Banking.UserProfiles.Api, DLL: Banking.UserProfiles.Api.dll } }
+    depends_on: { silo1: { condition: service_started }, silo2: { condition: service_started } }
+    environment:
+      Urls: "http://0.0.0.0:5000"
+      Orleans__Gateways__0: "silo1:30000"
+      Orleans__Gateways__1: "silo2:30000"
+      Silos__AdminUrls__0: "http://silo1:8081"
+      Silos__AdminUrls__1: "http://silo2:8081"
+      Silos__AdminKey: "dev-admin-key"
+    ports: [ "5000:5000" ]
+
+  app1:
+    <<: *consumer
+    environment: { Urls: "http://0.0.0.0:5101", App__Name: app-1, UserProfiles__BaseUrl: "http://api:5000", UserProfiles__ApiKey: dev-key-app-1 }
+    ports: [ "5101:5101" ]
+  app2:
+    <<: *consumer
+    environment: { Urls: "http://0.0.0.0:5102", App__Name: app-2, UserProfiles__BaseUrl: "http://api:5000", UserProfiles__ApiKey: dev-key-app-2 }
+    ports: [ "5102:5102" ]
+  app3:
+    <<: *consumer
+    environment: { Urls: "http://0.0.0.0:5103", App__Name: app-3, UserProfiles__BaseUrl: "http://api:5000", UserProfiles__ApiKey: dev-key-app-3 }
+    ports: [ "5103:5103" ]
+  app4:
+    <<: *consumer
+    environment: { Urls: "http://0.0.0.0:5104", App__Name: app-4, UserProfiles__BaseUrl: "http://api:5000", UserProfiles__ApiKey: dev-key-app-4 }
+    ports: [ "5104:5104" ]
+
+volumes:
+  pgdata:

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Banking.UserProfiles.Contracts/Banking.UserProfiles.Contracts.csproj" />
+    <ProjectReference Include="../Banking.UserProfiles.Messaging/Banking.UserProfiles.Messaging.csproj" />
+    <PackageReference Include="Microsoft.Orleans.Client" Version="$(OrleansVersion)" />
+  </ItemGroup>
+</Project>

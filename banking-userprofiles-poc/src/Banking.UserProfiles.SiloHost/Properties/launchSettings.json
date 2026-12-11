@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Banking.UserProfiles.SiloHost": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:61397;http://localhost:61398"
+    }
+  }
+}

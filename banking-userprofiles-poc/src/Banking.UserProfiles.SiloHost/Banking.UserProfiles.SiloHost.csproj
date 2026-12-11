@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Banking.UserProfiles.Contracts/Banking.UserProfiles.Contracts.csproj" />
+    <ProjectReference Include="../Banking.UserProfiles.Grains/Banking.UserProfiles.Grains.csproj" />
+    <ProjectReference Include="../Banking.UserProfiles.Messaging/Banking.UserProfiles.Messaging.csproj" />
+    <ProjectReference Include="../Banking.UserProfiles.Persistence.Sqlite/Banking.UserProfiles.Persistence.Sqlite.csproj" />
+    <PackageReference Include="Microsoft.Orleans.Server" Version="$(OrleansVersion)" />
+    <PackageReference Include="Microsoft.Orleans.BroadcastChannel" Version="$(OrleansVersion)" />
+  </ItemGroup>
+</Project>

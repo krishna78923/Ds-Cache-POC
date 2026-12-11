@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Banking.UserProfiles.Persistence.Sqlite/Banking.UserProfiles.Persistence.Sqlite.csproj" />
+  </ItemGroup>
+</Project>

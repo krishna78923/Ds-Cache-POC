@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Banking.UserProfiles.Contracts/Banking.UserProfiles.Contracts.csproj" />
+    <Project Path="src/Banking.UserProfiles.Persistence.Sqlite/Banking.UserProfiles.Persistence.Sqlite.csproj" />
+    <Project Path="src/Banking.UserProfiles.Messaging/Banking.UserProfiles.Messaging.csproj" />
+    <Project Path="src/Banking.UserProfiles.Grains/Banking.UserProfiles.Grains.csproj" />
+    <Project Path="src/Banking.UserProfiles.SiloHost/Banking.UserProfiles.SiloHost.csproj" />
+    <Project Path="src/Banking.UserProfiles.Api/Banking.UserProfiles.Api.csproj" />
+    <Project Path="src/Banking.UserProfiles.Client/Banking.UserProfiles.Client.csproj" />
+    <Project Path="src/Banking.UserProfiles.Consumer/Banking.UserProfiles.Consumer.csproj" />
+    <Project Path="src/Banking.UserProfiles.Seeder/Banking.UserProfiles.Seeder.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Banking.UserProfiles.Tests/Banking.UserProfiles.Tests.csproj" />
+  </Folder>
+</Solution>
